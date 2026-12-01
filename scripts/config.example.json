@@ -1,0 +1,33 @@
+{
+  "_readme": [
+    "复制到【工作区】env/config.json 后填写。含明文密钥，勿写入 skill、勿外发。",
+    "工作区与 skill 平级，例如：../工作区(临时数据、文档可以放这里)/env/config.json",
+    "主路径 de_app_pipeline 使用 API Key；截图对账另需账号密码（de_session）。",
+    "v3.base 可写 http://host:port 或带 /de2api；脚本会自动拼接 /de2api/...。",
+    "options.template_category_id：v3 模板分类 id（templateManage/findCategories 可得）。",
+    "options.out_dir / fixtures_dir：建议指向工作区路径，避免产物落入 skill 包。",
+    "执行机与服务器校时：签名 30 分钟窗口。"
+  ],
+  "v1": {
+    "base": "http://127.0.0.1:8100",
+    "access_key": "",
+    "secret_key": "",
+    "user": "",
+    "password": ""
+  },
+  "v3": {
+    "base": "http://127.0.0.1:8100",
+    "access_key": "",
+    "secret_key": "",
+    "user": "",
+    "password": "",
+    "login_path": "/login/localLogin",
+    "org_id": 1
+  },
+  "options": {
+    "fixtures_dir": "fixtures",
+    "out_dir": "../工作区(临时数据、文档可以放这里)/out",
+    "name_prefix": "MIG-",
+    "template_category_id": ""
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "refreshBrowserEnable": false,
+  "refreshBrowserUnit": "minute",
+  "refreshBrowserTime": 5,
+  "refreshViewEnable": false,
+  "refreshViewLoading": true,
+  "refreshUnit": "minute",
+  "refreshTime": 5,
+  "popupAvailable": true,
+  "popupButtonAvailable": true,
+  "suspensionButtonAvailable": false,
+  "suspensionViewButtonAvailable": true,
+  "enableSvgRenderer": false,
+  "screenAdaptor": "widthFirst",
+  "dashboardAdaptor": "keepHeightAndWidth",
+  "scale": 100,
+  "scaleWidth": 100,
+  "scaleHeight": 100,
+  "dvType": "dataV",
+  "tScale": 0.6,
+  "tScaleWidth": 0.6,
+  "tScaleHeight": 0.6,
+  "backgroundColorSelect": true,
+  "backgroundImageEnable": false,
+  "backgroundType": "backgroundColor",
+  "background": "",
+  "openCommonStyle": true,
+  "opacity": 1,
+  "fontSize": 14,
+  "fontFamily": "PingFang",
+  "themeId": "10002",
+  "color": "#fff",
+  "backgroundColor": "#020408",
+  "dialogBackgroundColor": "#fff",
+  "dialogButton": "#020408",
+  "dashboard": {
+    "gap": "yes",
+    "gapSize": 5,
+    "gapMode": "middle",
+    "showGrid": false,
+    "matrixBase": 4,
+    "resultMode": "all",
+    "resultCount": 1000,
+    "themeColor": "dark",
+    "mobileSetting": {
+      "customSetting": false,
+      "imageUrl": null,
+      "backgroundType": "image",
+      "color": "#fff"
+    }
+  },
+  "component": {
+    "chartTitle": {
+      "show": true,
+      "fontSize": 16,
+      "hPosition": "left",
+      "vPosition": "top",
+      "isItalic": false,
+      "isBolder": true,
+      "remarkShow": false,
+      "remark": "",
+      "fontFamily": "",
+      "letterSpace": "0",
+      "fontShadow": false,
+      "color": "#FFFFFF",
+      "remarkBackgroundColor": "#5A5C62"
+    },
+    "chartColor": {
+      "basicStyle": {
+        "colorScheme": "default",
+        "colors": [
+          "#1E90FF",
+          "#90EE90",
+          "#00CED1",
+          "#E2BD84",
+          "#7A90E0",
+          "#3BA272",
+          "#2BE7FF",
+          "#0A8ADA",
+          "#FFD700"
+        ],
+        "alpha": 100,
+        "gradient": false,
+        "mapStyle": "darkblue",
+        "areaBaseColor": "#5470C6",
+        "areaBorderColor": "#EBEEF5",
+        "gaugeStyle": "default",
+        "tableBorderColor": "#CCCCCC",
+        "tableScrollBarColor": "rgba(255, 255, 255, 0.5)",
+        "tableEmptyFontColor": "#fff",
+        "zoomButtonColor": "#fff",
+        "zoomBackground": "#000"
+      },
+      "misc": {
+        "flowMapConfig": {
+          "lineConfig": {
+            "mapLineGradient": false,
+            "mapLineSourceColor": "#146C94",
+            "mapLineTargetColor": "#576CBC"
+          }
+        },
+        "nameFontColor": "#ffffff",
+        "valueFontColor": "#5470c6"
+      },
+      "tableHeader": {
+        "tableHeaderBgColor": "#1E90FF",
+        "tableHeaderCornerBgColor": "#1E90FF",
+        "tableHeaderColBgColor": "#1E90FF",
+        "tableHeaderFontColor": "#FFFFFF",
+        "tableHeaderCornerFontColor": "#FFFFFF",
+        "tableHeaderColFontColor": "#FFFFFF"
+      },
+      "tableCell": {
+        "tableItemBgColor": "#131E42",
+        "tableFontColor": "#ffffff",
+        "tableItemSubBgColor": "#1E90FF"
+      },
+      "label": {
+        "color": "#FFFFFF",
+        "fontSize": 12
+      },
+      "centerContent": {
+        "titleStyle": {
+          "color": "#FFFFFF"
+        },
+        "contentStyle": {
+          "color": "#FFFFFF"
+        },
+        "suffixStyle": {
+          "color": "#FFFFFF"
+        }
+      },
+      "tooltip": {
+        "color": "#FFFFFF",
+        "fontSize": 12,
+        "backgroundColor": "#5A5C62"
+      }
+    },
+    "chartCommonStyle": {
+      "backgroundColorSelect": false,
+      "backdropFilterEnable": false,
+      "backgroundImageEnable": false,
+      "backgroundType": "innerImage",
+      "innerImage": "board/board_1.svg",
+      "outerImage": null,
+      "innerPadding": {
+        "mode": "uniform",
+        "top": 12
+      },
+      "borderRadius": {
+        "mode": "uniform",
+        "topLeft": 0
+      },
+      "backdropFilter": 4,
+      "backgroundColor": "#131E42",
+      "innerImageColor": "#1094E5"
+    },
+    "filterStyle": {
+      "layout": "horizontal",
+      "titleLayout": "left",
+      "labelColor": "#ffffff",
+      "titleColor": "#ffffff",
+      "color": "#FFFFFF",
+      "borderColor": "#505050",
+      "text": "#AFAFAF",
+      "bgColor": "#131C42"
+    },
+    "tabStyle": {
+      "headPosition": "left",
+      "headFontColor": "#ffffff",
+      "headFontActiveColor": "#ffffff",
+      "headBorderColor": "#000000",
+      "headBorderActiveColor": "#000000"
+    },
+    "seniorStyleSetting": {
+      "linkageIconColor": "#ffffff",
+      "drillLayerColor": "#ffffff",
+      "pagerColor": "#ffffff",
+      "pagerSize": 14
+    },
+    "formatterItem": {
+      "type": "auto",
+      "unitLanguage": "ch",
+      "unit": 1,
+      "suffix": "",
+      "decimalCount": 2,
+      "thousandSeparator": true
+    }
+  },
+  "dataVActualSizeVersion": 1
+}

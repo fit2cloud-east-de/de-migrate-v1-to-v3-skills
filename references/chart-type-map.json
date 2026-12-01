@@ -1,0 +1,49 @@
+{
+  "_meta": {
+    "source": "v1: frontend/views/chart/chart/util.js 的 value 枚举 | v3: core-backend/chart/charts/impl 的 registerChartHandler 注册表",
+    "note": "图表类型写进 chart_view.type。verified=v3 注册表有同名处理器；renamed=v3 有对应但名称不同（已核实存在）；pending=语义近似需 Phase 1 实测；none=v3 无对应，走降级或人工清单。"
+  },
+  "map": {
+    "area": {"v3": "area", "confidence": "verified"},
+    "bar": {"v3": "bar", "confidence": "verified"},
+    "bar-group": {"v3": "bar-group", "confidence": "verified"},
+    "bar-group-stack": {"v3": "bar-group-stack", "confidence": "verified"},
+    "bar-horizontal": {"v3": "bar-horizontal", "confidence": "verified"},
+    "bar-stack": {"v3": "bar-stack", "confidence": "verified"},
+    "bar-stack-horizontal": {"v3": "bar-stack-horizontal", "confidence": "verified"},
+    "percentage-bar-stack": {"v3": "percentage-bar-stack", "confidence": "verified"},
+    "percentage-bar-stack-horizontal": {"v3": "percentage-bar-stack-horizontal", "confidence": "verified"},
+    "bidirectional-bar": {"v3": "bidirectional-bar", "confidence": "verified"},
+    "chart-mix": {"v3": "chart-mix", "confidence": "verified"},
+    "flow-map": {"v3": "flow-map", "confidence": "verified"},
+    "funnel": {"v3": "funnel", "confidence": "verified"},
+    "gauge": {"v3": "gauge", "confidence": "verified"},
+    "liquid": {"v3": "liquid", "confidence": "verified"},
+    "map": {"v3": "map", "confidence": "verified"},
+    "line": {"v3": "line", "confidence": "verified"},
+    "pie": {"v3": "pie", "confidence": "verified"},
+    "pie-donut": {"v3": "pie-donut", "confidence": "verified"},
+    "pie-donut-rose": {"v3": "pie-donut-rose", "confidence": "verified"},
+    "pie-rose": {"v3": "pie-rose", "confidence": "verified"},
+    "radar": {"v3": "radar", "confidence": "verified"},
+    "scatter": {"v3": "scatter", "confidence": "verified"},
+    "table-info": {"v3": "table-info", "confidence": "verified"},
+    "table-normal": {"v3": "table-normal", "confidence": "verified"},
+    "table-pivot": {"v3": "table-pivot", "confidence": "verified"},
+    "treemap": {"v3": "treemap", "confidence": "verified"},
+    "waterfall": {"v3": "waterfall", "confidence": "verified"},
+    "word-cloud": {"v3": "word-cloud", "confidence": "verified"},
+    "richTextView": {"v3": "rich-text", "confidence": "renamed"},
+    "bar-time-range": {"v3": "bar-range", "confidence": "pending", "note": "时间区间条形 -> 区间条形，语义近似，需实测"},
+    "label": {"v3": "indicator", "confidence": "pending", "note": "指标卡语义近似，需实测"},
+    "text": {"v3": "indicator", "confidence": "pending", "note": "文本卡 -> 指标卡，样式会有差异"},
+    "line-stack": {"v3": "area-stack", "confidence": "renamed", "note": "v3 无 line-stack 注册；映射 area-stack（面积堆叠）。若无 extStack 则呈现为单系列面积图"},
+    "stock-line": {"v3": null, "confidence": "none", "note": "K线图 v3 无对应，进人工清单"}
+  },
+  "v3_only": [
+    "box-plot", "bullet-graph", "progress-bar", "bar-range", "heat-map",
+    "symbolic-map", "bubble-map", "multi-scatter", "quadrant", "sankey",
+    "t-heatmap", "indicator", "chart-mix-dual-line", "chart-mix-group",
+    "chart-mix-stack", "area-stack"
+  ]
+}

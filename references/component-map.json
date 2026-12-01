@@ -1,0 +1,157 @@
+{
+  "_meta": {
+    "source": "v1: components/canvas/customComponent/component-list.js | v3: custom-component/component-list.ts",
+    "verified_at": "1.18.27 -> 3.3.1",
+    "note": "confidence=verified 可自动转换；confidence=pending 必须在 Phase 1 用真实样本实测后改为 verified；confidence=none 表示无对应组件，进人工清单。"
+  },
+  "map": {
+    "user-view": {
+      "v3": "UserView",
+      "confidence": "verified"
+    },
+    "de-frame": {
+      "v3": "DeFrame",
+      "confidence": "verified"
+    },
+    "de-tabs": {
+      "v3": "DeTabs",
+      "confidence": "verified"
+    },
+    "rect-shape": {
+      "v3": "RectShape",
+      "confidence": "verified"
+    },
+    "circle-shape": {
+      "v3": "CircleShape",
+      "confidence": "verified"
+    },
+    "picture": {
+      "v3": "Picture",
+      "confidence": "verified"
+    },
+    "video": {
+      "v3": "DeVideo",
+      "confidence": "verified"
+    },
+    "de-video": {
+      "v3": "DeVideo",
+      "confidence": "verified"
+    },
+    "stream-media": {
+      "v3": "DeStreamMedia",
+      "confidence": "verified"
+    },
+    "de-stream-media": {
+      "v3": "DeStreamMedia",
+      "confidence": "verified"
+    },
+    "group": {
+      "v3": "Group",
+      "confidence": "verified"
+    },
+    "de-show-date": {
+      "v3": "DeTimeClock",
+      "confidence": "verified",
+      "skip": false,
+      "note": "必须带 formatInfo + propValue={}（禁空串）。缺 formatInfo 会每秒 TypeError；双碳右上角时间勿再 skip。"
+    },
+    "v-text": {
+      "v3": "UserView",
+      "confidence": "pending",
+      "note": "形态转换：v3 无独立文本组件，转 UserView + innerType=rich-text，文本内容进 chart 的 customStyle.text（editor/index.vue:1300 已核实）"
+    },
+    "de-rich-text": {
+      "v3": "UserView",
+      "confidence": "pending",
+      "note": "同 v-text：富文本在 v3 是图表（UserView + innerType rich-text）"
+    },
+    "triangle-shape": {
+      "v3": "SvgTriangle",
+      "confidence": "pending"
+    },
+    "line-shape": {
+      "v3": null,
+      "confidence": "none"
+    },
+    "v-button": {
+      "v3": "Indicator",
+      "confidence": "pending"
+    },
+    "de-date": {
+      "v3": "VQuery",
+      "confidence": "pending",
+      "note": "filterType=date；组件字符串值本身也需 fixture 确认"
+    },
+    "de-select": {
+      "v3": "VQuery",
+      "confidence": "pending",
+      "note": "VQuery 在 v3 注册表已确认存在；propValue→查询配置的拍平结构待样本"
+    },
+    "de-select-grid": {
+      "v3": "VQuery",
+      "confidence": "pending",
+      "note": "filterType=select"
+    },
+    "de-select-tree": {
+      "v3": "VQuery",
+      "confidence": "pending",
+      "note": "filterType=select 树形"
+    },
+    "de-tree-select": {
+      "v3": "VQuery",
+      "confidence": "pending",
+      "note": "filterType=select 树形"
+    },
+    "de-radio": {
+      "v3": "VQuery",
+      "confidence": "pending",
+      "note": "filterType=select 单选"
+    },
+    "de-input-search": {
+      "v3": "VQuery",
+      "confidence": "pending",
+      "note": "filterType=text"
+    },
+    "de-number-range": {
+      "v3": "VQuery",
+      "confidence": "pending",
+      "note": "filterType=数值区间"
+    },
+    "de-quarter": {
+      "v3": "VQuery",
+      "confidence": "pending",
+      "note": "filterType=date 季度"
+    },
+    "de-reset-button": {
+      "v3": null,
+      "confidence": "none",
+      "note": "v3 为 VQuery 内置重置开关，丢弃组件本体"
+    },
+    "de-button": {
+      "v3": null,
+      "confidence": "none",
+      "note": "v3 为 VQuery 内置查询按钮，丢弃组件本体"
+    },
+    "rich-text": {
+      "v3": "ScrollText",
+      "confidence": "verified",
+      "note": "v3 componentsMap 未注册 VText；文本必须用 ScrollText，且 propValue 必须是字符串"
+    },
+    "text": {
+      "v3": "ScrollText",
+      "confidence": "verified"
+    }
+  },
+  "v3_only": [
+    "VQuery",
+    "GroupArea",
+    "CanvasIcon",
+    "CanvasBoard",
+    "DeDecoration",
+    "DynamicBackground",
+    "ScrollText",
+    "DeScreen",
+    "PictureGroup",
+    "Indicator"
+  ]
+}
