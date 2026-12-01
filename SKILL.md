@@ -209,8 +209,8 @@ v1: findOne + chart/view/get + 数据源/数据集关系（只读 JSON）
 1. 改行为 / 排障前：严格按「AI 查证优先级」（skill → **`/deApi#/home`** → 只读调 API → 分析 → 用户自备源码）。  
 2. **严格按「标准阶段顺序」**：数据层确认 → 血缘+`export2AppCheck` 分流 → 再迁屏；禁止跳过分类清单。  
 3. 用脚本，不手拼大 payload。  
-4. 每板交付：board_id、verify.json、preview、是否请用户验收——**产物写入工作区**。  
-5. 新踩坑：能标准化的进 `14`/`20`/`21`（写成通用表述）；案例细节进工作区 `runs/cases/<名>/`。  
+4. 每板交付：board_id、verify.json、preview、是否请用户验收——**写入工作区单板档案**（建议 `runs/boards/<名>/`，含 meta/zip 指向/qa 截图/`NOTES.md`）。用户提修改意见时 **先读档案再改**，勿无故全量重分析；线上以 `findById` 重读为准。  
+5. 新踩坑：能标准化的进 `14`/`20`/`21`（写成通用表述）；案例细节进工作区 `runs/cases/<名>/` 或单板 `NOTES.md`。  
 6. 全量前等用户「确认全量」。  
 7. **交付客户前自检**：skill 内无 `config.json`、无 `runs/`/`out/`、无 `dataease-*` 源码树、脚本/文档无真实 IP/密码/AK。  
 8. **客户环境**：skill 无源码目录是正常的；缺接口说明先开 v1 `/deApi#/home`，不要停工去翻参考资料。
