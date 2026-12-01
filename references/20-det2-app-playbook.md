@@ -21,18 +21,23 @@ v1 应用 zip（TEMPLATE.DET + DATA_RELATION.DE + APP.json）
 
 ---
 
-## 0.1 分流：主路径 vs 多源旁路
+## 0.1 全量阶段闸门（数据层之后 · 强制）
 
-先跑 `export2AppCheck`（权威）：
+数据源/数据集迁完并经用户确认后，**先分析再迁屏**，禁止直接全体 export：
+
+1. **血缘**（只读）：`/api/relation/panel|dataset|datasource/{id}`（见 `16` §4）；空结果时仍须用检查项兜底。  
+2. **逐板 `export2AppCheck`**，产出工作区分类清单（`det2` / `bypass` / `gap`）。  
+3. **仅对 `det2` 队列**走本文 Phase A–E；`bypass` 走下节旁路；`gap` 进缺口。
 
 | 结果 | 路径 |
 |---|---|
 | `checkStatus=true` | **主路径**（本文 Phase A–E）：应用 zip → DET2 → bind |
 | `checkMes` ≈ 只能存在一个数据源 | **多源旁路**（下节）：v1 JSON API 重建 → v3 API 落板 |
-| excel/api 数据集、template 视图、无数据集等 | 旁路或缺口清单；**禁止**硬导 DET2 |
+| excel/api 数据集、template 视图、无数据集等 | 缺口清单；**禁止**硬导 DET2 |
 
 **单数据源 + 多数据集** → 主路径可用。  
-**多数据源** → 只能旁路（或先改板并源后再走主路径）。
+**多数据源** → 只能旁路（或先改板并源后再走主路径）。  
+**用户迁移**建议在数据层前后完成，不要默认放到全部大屏验收之后。
 
 ### 多源旁路（规格，验收不降标）
 

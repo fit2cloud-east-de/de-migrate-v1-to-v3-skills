@@ -16,6 +16,18 @@
 
 **分流**：单数据源且 `export2AppCheck` 通过 → 优先 DET2 主路径；否则按原因走旁路或缺口清单（禁止硬导）。
 
+### 标准阶段（实施 / Agent 必须遵守）
+
+1. 凭据 · 连通 · 盘点  
+2. **用户**（建议靠前，勿拖到全部大屏之后）  
+3. 数据源 → 数据集 → 目录树 → 映射表  
+4. **用户确认数据层**  
+5. **血缘分析 + 逐板 `export2AppCheck` → 分成「单源 DET2 / 多源旁路 / 缺口」**（未分类不得批量建板）  
+6. 按队列迁大屏  
+7. 同一套验收门禁  
+
+禁止：数据层一结束就全体导出转换建板，再最后才迁用户。
+
 ---
 
 ## 目录结构
@@ -43,7 +55,7 @@ de-migrate-v1-to-v3-skills/
 cp scripts/config.example.json <工作区>/env/config.json
 ```
 
-2. 连通与盘点 → 单板试点 → 用户确认数据层后再批量迁大屏（详见 `SKILL.md`）。
+2. 按 `SKILL.md`「标准阶段顺序」执行：数据层确认 → **血缘+分流** → 再按队列迁屏 → 验收。
 
 3. 每板验收：`de_verify_migrate.py` + `de_cdp_qa.py` + `references/18-acceptance-pixel-parity.md`。
 

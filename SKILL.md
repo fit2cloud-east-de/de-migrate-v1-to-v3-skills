@@ -67,8 +67,29 @@ CLI 示例中的 `config.json` / `runs/` **均指工作区路径**，不在 skil
 6. **验收一视同仁**：无论主路径还是多源旁路，必须过 `21`（M + P + C）+ `18` 肉眼 + 用户确认——提示、可再编辑、样式、字号、图表、标题、图片/背景等不得降标。  
 7. **名称前缀 `MIG-`**；目录树同名同层。  
 8. **规范 vs 现场**：具体 IP、board_id、密码、单次批次 DET2 **只放工作区**；可复用规则回写 `references/`。  
-9. **分流**：`export2AppCheck=true` → 主路径；`checkMes` 含多数据源/excel/api/template 等 → 旁路或缺口，禁止硬套 DET2。  
-10. **查证**：先 skill；缺则 **`/deApi#/home`** → 只读调 API → 再分析；源码仅用户自备且排最后（见「AI 查证优先级」）。
+9. **阶段闸门**：数据源/数据集就绪并经用户确认后，**必须先血缘 + `export2AppCheck` 分流**，再迁大屏；禁止「数据层一完就全体 export/建板」。  
+10. **分流**：单源且 `export2AppCheck=true` → DET2 主路径；多源 / excel·api / template 等 → 旁路或缺口，禁止硬套 DET2。  
+11. **查证**：先 skill；缺则 **`/deApi#/home`** → 只读调 API → 再分析；源码仅用户自备且排最后（见「AI 查证优先级」）。
+
+---
+
+## 标准阶段顺序（禁止打乱）
+
+```
+A 凭据 / 连通 / 盘点
+B 用户（建议靠前；不要拖到全部大屏之后才迁）
+C 数据源 → 数据集 → 目录树 → dataset_map（写入工作区）
+D 【闸门】用户确认数据层无误
+E 【闸门】血缘分析 + 逐板 export2AppCheck → 分类清单
+      ├─ 单源可应用导出  → DET2 主路径队列
+      ├─ 多源 / 导出失败(可旁路) → JSON API 旁路队列
+      └─ 其余               → 缺口清单（不硬导）
+F 按队列迁大屏（可子代理并行，但不得混队列、不得跳过 E）
+G 验收（M + P + C + 18）— 主路径与旁路同一标准
+```
+
+**错误示范（禁止）**：数据源数据集 → 直接全体导出转换 → 建板绑定 → 验收 → 最后才迁用户。  
+缺的是 **D/E 闸门**；用户也不应默认放到最后。
 
 ---
 
@@ -87,41 +108,52 @@ python scripts/de_migrate.py env --config <工作区>/env/config.json
 python scripts/de_migrate.py inventory --config <工作区>/env/config.json
 ```
 
-### 3. 试点（1 板）
+### 3. 用户与数据层（阶段 B–C）
+
+先迁用户（或与数据层并行但须在大批量建板前完成），再迁数据源 / 数据集 / 目录树，产出工作区 `dataset_map.json`。  
+完成后 **停住**：请用户确认数据层无误（阶段 D），**不要**直接 export 全量应用包。
+
+### 4. 血缘分析与分流（阶段 E · 强制）
+
+对候选大屏：
+
+1. **血缘**（只读）：v1 `/api/relation/panel|dataset|datasource/{id}`；可与 v3 `/de2api/relation/...` 对照（见 `16` §4、`15` 血缘）。血缘空数组时仍须结合 `export2AppCheck` + 数据集所属数据源做分流。  
+2. **逐板** `export2AppCheck`：写入工作区清单，例如 `runs/classify/boards.json`：
+
+| 分类 | 条件 | 后续 |
+|---|---|---|
+| `det2` | `checkStatus=true`（单源可导出应用） | 主路径 export→convert→建板→bind |
+| `bypass` | 多源等可旁路原因 | JSON API 旁路（见下） |
+| `gap` | 无数据集 / excel·api / template 视图等 | 缺口清单，不硬导 |
+
+**未产出分类清单，不得进入批量建板。**
+
+### 5. 按队列迁大屏（阶段 F）
+
+**单源队列（DET2）** — 试点再批量：
 
 ```bash
 python scripts/de_app_pipeline.py pilot --config <工作区>/env/config.json --name <关键词> --out <工作区>/runs/pilot-<名>
-python scripts/de_verify_migrate.py --config <工作区>/env/config.json --board-id <id> --zip <对应.zip> --out <工作区>/runs/pilot-<名>/verify.json
-```
-
-### 4. 批量
-
-```bash
 python scripts/de_app_pipeline.py batch --config <工作区>/env/config.json \
-  --zip-dir <v1_apps_batch目录> --out <工作区>/runs/batch-<日期> [--map dataset_map.json] [--exclude 可选]
-python scripts/de_verify_migrate.py --config <工作区>/env/config.json --summary <工作区>/runs/batch-<日期>/batch_summary.json \
-  --out <工作区>/runs/batch-<日期>/verify.json
+  --zip-dir <仅 det2 队列的 zip 目录> --out <工作区>/runs/batch-<日期> --map <工作区>/dataset_map.json
 ```
 
-`export2AppCheck` 失败 → 按 `checkMes` 分流：能旁路的走多源旁路，否则缺口清单，**不硬导 DET2**。
-
-### 5. 多源旁路（应用导出不可用时）
+**多源/旁路队列**：
 
 ```
-v1: panel/group/findOne + chart/view/get + 数据源/数据集关系（只读 JSON）
-  → 转换组件/视图/样式（复用主路径 normalize 经验）
-  → v3 API：先备好多数据源与数据集 → saveCanvas / chart save 落板并绑轴
-  → 验收：与主路径同一套 de_verify_migrate + de_cdp_qa + 18
+v1: findOne + chart/view/get + 数据源/数据集关系（只读 JSON）
+  → 转换（复用 normalize）→ v3 API 落板绑轴（允许多 datasourceId）
+  → 同一套验收
 ```
 
-细则见 `references/20-det2-app-playbook.md` §多源旁路。CDP 不建板。
+细则：`references/20-det2-app-playbook.md` §0.1 / 多源旁路。CDP 不建板。
 
-### 6. 验收门禁（主路径 = 旁路，同一标准）
+### 6. 验收门禁（阶段 G · 主路径 = 旁路）
 
-1. `de_verify_migrate`：`21` 中 M 门全 PASS（含提示色、标题字号、图片、padding、refreshTime 可编辑等）  
-2. **`de_cdp_qa`**：P01–P06 对账 + C01–C05 浏览器自检（截图落工作区 `runs/.../qa/`）  
-3. `18` A/B 肉眼：图表一致、图例/提示、标题样式、文字大小、图片/背景、不错位  
-4. 用户确认与 v1 一致；实验室可用 `--scan-drafts` / `--cleanup-drafts --i-am-lab`（**禁止对客户正式 config 清理**）
+1. `de_verify_migrate`：`21` 中 M 门全 PASS  
+2. **`de_cdp_qa`**：P01–P07 + C01–C05（截图落工作区 `runs/.../qa/`）  
+3. `18` A/B 肉眼  
+4. 用户确认与 v1 一致；实验室清理仅 `--i-am-lab`（**禁止对客户正式 config 清理**）
 
 ---
 
@@ -175,9 +207,10 @@ v1: panel/group/findOne + chart/view/get + 数据源/数据集关系（只读 JS
 ## 模型协作
 
 1. 改行为 / 排障前：严格按「AI 查证优先级」（skill → **`/deApi#/home`** → 只读调 API → 分析 → 用户自备源码）。  
-2. 用脚本，不手拼大 payload。  
-3. 每板交付：board_id、verify.json、preview、是否请用户验收——**产物写入工作区**。  
-4. 新踩坑：能标准化的进 `14`/`20`/`21`（写成通用表述）；案例细节进工作区 `runs/cases/<名>/`。  
-5. 全量前等用户「确认全量」。  
-6. **交付客户前自检**：skill 内无 `config.json`、无 `runs/`/`out/`、无 `dataease-*` 源码树、脚本/文档无真实 IP/密码/AK。  
-7. **客户环境**：skill 无源码目录是正常的；缺接口说明先开 v1 `/deApi#/home`，不要停工去翻参考资料。
+2. **严格按「标准阶段顺序」**：数据层确认 → 血缘+`export2AppCheck` 分流 → 再迁屏；禁止跳过分类清单。  
+3. 用脚本，不手拼大 payload。  
+4. 每板交付：board_id、verify.json、preview、是否请用户验收——**产物写入工作区**。  
+5. 新踩坑：能标准化的进 `14`/`20`/`21`（写成通用表述）；案例细节进工作区 `runs/cases/<名>/`。  
+6. 全量前等用户「确认全量」。  
+7. **交付客户前自检**：skill 内无 `config.json`、无 `runs/`/`out/`、无 `dataease-*` 源码树、脚本/文档无真实 IP/密码/AK。  
+8. **客户环境**：skill 无源码目录是正常的；缺接口说明先开 v1 `/deApi#/home`，不要停工去翻参考资料。
